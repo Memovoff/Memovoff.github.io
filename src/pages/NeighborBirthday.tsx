@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CalendarDays, Gift, PartyPopper, Sparkles } from "lucide-react";
-import { birthdays, planetLabel } from "../lib/data";
+import { birthdays } from "../lib/data/birthdays";
+import { planetLabel } from "../lib/data/meta";
 import { cn, daysUntilBirthday, monthName, useNow, usePageTitle } from "../lib/utils";
 import { PageHeader } from "../components/ui";
 import SmartImage from "../components/SmartImage";

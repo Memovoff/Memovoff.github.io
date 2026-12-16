@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Layers } from "lucide-react";
-import { collectionList, totalCollectionItems } from "../lib/data";
+import { collectionList, totalCollectionItems } from "../lib/data/collections";
 import { collectionDescription } from "../lib/collectionText";
 import { accent, cn, plural, usePageTitle } from "../lib/utils";
 import { PageHeader } from "../components/ui";

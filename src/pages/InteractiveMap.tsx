@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Check, ChevronRight, Compass, Eye, EyeOff, MapPin, Sparkles, Star, X } from "lucide-react";
-import { mapData, neighbors } from "../lib/data";
+import { mapData } from "../lib/data/map";
+import { neighbors } from "../lib/data/neighbors";
 import type { MapIsland, MapItem, MapZone } from "../lib/types";
 import { cn, useLocalStorageState, usePageTitle, plural } from "../lib/utils";
 import { PageHeader, ProgressBar } from "../components/ui";

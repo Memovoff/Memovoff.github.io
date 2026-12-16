@@ -14,17 +14,14 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
-import {
-  collectionList,
-  galaxies,
-  gifts,
-  neighbors,
-  posts,
-  promos,
-  tierPopular,
-  totalCollectionItems,
-  updates,
-} from "../lib/data";
+import { collectionList, totalCollectionItems } from "../lib/data/collections";
+import { galaxies } from "../lib/data/galaxies";
+import { gifts } from "../lib/data/gifts";
+import { neighbors } from "../lib/data/neighbors";
+import { posts } from "../lib/data/posts";
+import { promos } from "../lib/data/promos";
+import { tierPopular } from "../lib/data/tiers";
+import { updates } from "../lib/data/updates";
 import { accent, cn, formatDateRu, formatTimeLeft, useNow, usePageTitle } from "../lib/utils";
 import PostCard from "../components/PostCard";
 import SmartImage from "../components/SmartImage";

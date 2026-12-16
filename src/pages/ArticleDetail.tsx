@@ -1,8 +1,8 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, CalendarDays, Clock, ListTree, PencilLine } from "lucide-react";
-import { postBySlug, posts } from "../lib/data";
-import { formatDateRu, readingTime, usePageTitle } from "../lib/utils";
+import { loadPostContent, postBySlug, posts } from "../lib/data/posts";
+import { formatDateRu, usePageTitle } from "../lib/utils";
 import ContentHtml from "../components/ContentHtml";
 import PostCard, { CategoryChip } from "../components/PostCard";
 import SmartImage from "../components/SmartImage";
@@ -26,8 +26,22 @@ export default function ArticleDetail() {
   const { slug = "" } = useParams();
   const post = postBySlug.get(slug);
   usePageTitle(post ? post.title : "Статья не найдена");
+  const [content, setContent] = useState<string | null>(null);
 
-  const { html, toc } = useMemo(() => buildToc(post?.content || ""), [post]);
+  useEffect(() => {
+    let alive = true;
+    setContent(null);
+    if (post) {
+      loadPostContent(post.slug).then((html) => {
+        if (alive) setContent(html);
+      });
+    }
+    return () => {
+      alive = false;
+    };
+  }, [post]);
+
+  const { html, toc } = useMemo(() => buildToc(content || ""), [content]);
   const related = useMemo(() => {
     if (!post) return [];
     const same = posts.filter((p) => p.slug !== post.slug && p.categories.some((c) => post.categories.includes(c)));
@@ -76,7 +90,7 @@ export default function ArticleDetail() {
               <CalendarDays className="h-4 w-4" /> {formatDateRu(post.date)}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-4 w-4" /> {readingTime(post.content)} мин чтения
+              <Clock className="h-4 w-4" /> {post.readMin} мин чтения
             </span>
             {post.modified && post.modified.slice(0, 10) !== post.date.slice(0, 10) && (
               <span className="inline-flex items-center gap-1.5">
@@ -110,7 +124,18 @@ export default function ArticleDetail() {
           )}
 
           <div className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1fr)_250px]">
-            <ContentHtml html={html} className="prose-article min-w-0" />
+            {content === null ? (
+              <div className="min-w-0 space-y-3" aria-busy="true">
+                <div className="h-5 w-2/3 animate-pulse rounded-lg bg-white/8" />
+                <div className="h-3.5 w-full animate-pulse rounded-lg bg-white/6" />
+                <div className="h-3.5 w-11/12 animate-pulse rounded-lg bg-white/6" />
+                <div className="h-3.5 w-4/5 animate-pulse rounded-lg bg-white/6" />
+                <div className="h-44 w-full animate-pulse rounded-2xl bg-white/5" />
+                <div className="text-[12.5px] font-semibold text-muted">Загружаем статью…</div>
+              </div>
+            ) : (
+              <ContentHtml html={html} className="prose-article min-w-0" />
+            )}
 
             {toc.length > 2 && (
               <aside className="hidden lg:block">

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { CalendarCheck2, Check, Clock, Gamepad2, Globe, RotateCcw } from "lucide-react";
-import { dailyTasks } from "../lib/data";
+import { dailyTasks } from "../lib/data/daily";
 import type { DailyTask } from "../lib/types";
 import {
   cn,

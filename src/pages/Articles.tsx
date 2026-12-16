@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Search, X, SlidersHorizontal } from "lucide-react";
-import { posts } from "../lib/data";
+import { posts } from "../lib/data/posts";
 import { cn, norm, usePageTitle } from "../lib/utils";
 import { PageHeader } from "../components/ui";
 import PostCard from "../components/PostCard";

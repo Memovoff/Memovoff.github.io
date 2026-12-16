@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, CalendarHeart, CheckCircle2, Compass, Gift, Layers, Ticket, Trophy } from "lucide-react";
-import { collectionList, totalCollectionItems } from "../lib/data";
+import { collectionList, totalCollectionItems } from "../lib/data/collections";
 import { collectionDescription } from "../lib/collectionText";
 import { PageHeader } from "../components/ui";
 

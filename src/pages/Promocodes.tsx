@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Check, Clock, Copy, Gift, Info, Ticket } from "lucide-react";
-import { promos } from "../lib/data";
+import { promos } from "../lib/data/promos";
 import { cn, formatDateRu, formatTimeLeft, useNow, usePageTitle } from "../lib/utils";
 import { PageHeader } from "../components/ui";
 import SmartImage from "../components/SmartImage";

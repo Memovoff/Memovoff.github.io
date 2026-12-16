@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Crown, Medal, Star, Trophy } from "lucide-react";
-import { neighborBySlug, tierPopular } from "../lib/data";
+import { neighborBySlug } from "../lib/data/neighbors";
+import { tierPopular } from "../lib/data/tiers";
 import { cn, usePageTitle } from "../lib/utils";
 import { PageHeader } from "../components/ui";
 import SmartImage from "../components/SmartImage";

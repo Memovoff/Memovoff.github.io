@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, CalendarDays, History, Sparkles } from "lucide-react";
-import { postBySlug, updates } from "../lib/data";
+import { postBySlug } from "../lib/data/posts";
+import { updates } from "../lib/data/updates";
 import { cn, usePageTitle } from "../lib/utils";
 import { PageHeader } from "../components/ui";
 import SmartImage from "../components/SmartImage";

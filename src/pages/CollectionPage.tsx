@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Check, ChefHat, Eye, EyeOff, RotateCcw, Search, X } from "lucide-react";
-import { collections } from "../lib/data";
+import { collectionBySlug, loadCollection } from "../lib/data/collections";
 import type { Collection, CollectionItem } from "../lib/types";
 import { collectionDescription } from "../lib/collectionText";
 import { accent, cn, norm, plural, useLocalStorageState, usePageTitle } from "../lib/utils";
@@ -341,10 +341,24 @@ function wordsMatch(hay: string, q: string) {
 export default function CollectionPage({ slug: slugProp }: { slug?: string }) {
   const params = useParams();
   const slug = slugProp ?? params.slug ?? "";
-  const c = collections[slug];
-  usePageTitle(c ? c.title : "Коллекция не найдена");
+  const meta = collectionBySlug(slug);
+  usePageTitle(meta ? meta.title : "Коллекция не найдена");
+  const [c, setC] = useState<Collection | null>(null);
 
-  if (!c) {
+  useEffect(() => {
+    let alive = true;
+    setC(null);
+    if (meta) {
+      loadCollection(meta.slug).then((data) => {
+        if (alive) setC(data);
+      });
+    }
+    return () => {
+      alive = false;
+    };
+  }, [meta]);
+
+  if (!meta) {
     return (
       <div className="mx-auto w-full max-w-3xl px-4 py-20 text-center sm:px-6">
         <div className="text-5xl">📦</div>
@@ -353,6 +367,17 @@ export default function CollectionPage({ slug: slugProp }: { slug?: string }) {
         <Link to="/collections" className="btn btn-primary mt-6">
           <ArrowLeft className="h-4 w-4" /> Все коллекции
         </Link>
+      </div>
+    );
+  }
+
+  if (!c) {
+    return (
+      <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+        <div className="card flex items-center gap-3 p-6 text-sm font-semibold text-muted" aria-busy="true">
+          <span className="h-5 w-5 animate-spin rounded-full border-2 border-line border-t-primary" aria-hidden />
+          Загружаем коллекцию «{meta.title}»…
+        </div>
       </div>
     );
   }

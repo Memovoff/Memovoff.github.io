@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, Clock, Gift, Search, X } from "lucide-react";
-import { gifts, planetLabel } from "../lib/data";
+import { gifts } from "../lib/data/gifts";
+import { planetLabel } from "../lib/data/meta";
 import {
   accent,
   cn,

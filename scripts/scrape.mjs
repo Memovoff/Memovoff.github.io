@@ -734,6 +734,8 @@ async function main() {
     mapZones: map.zones?.length || 0,
   };
   await write("stats.json", stats);
+  const { splitData } = await import("./split-data.mjs");
+  log("split", JSON.stringify(splitData()));
   log("DONE", JSON.stringify(stats));
 }
 

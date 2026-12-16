@@ -1,5 +1,3 @@
-import type { Collection } from "./types";
-
 /** Curated descriptions shown on collection hub and collection pages. */
 export const collectionDescriptions: Record<string, string> = {
   furniture:
@@ -20,7 +18,7 @@ export const collectionDescriptions: Record<string, string> = {
     "Все рецепты Petit Planet: посуда, тип блюда, качество и необходимые ингредиенты. Находите, что и как приготовить, и отмечайте изученные рецепты.",
 };
 
-export function collectionDescription(c: Collection) {
+export function collectionDescription(c: { slug: string; description?: string }) {
   return collectionDescriptions[c.slug] || c.description || "";
 }
 

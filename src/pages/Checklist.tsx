@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Heart, Minus, Plus, RotateCcw, Sparkles, Users } from "lucide-react";
-import { checklist, neighbors } from "../lib/data";
+import { checklist } from "../lib/data/daily";
+import { neighbors } from "../lib/data/neighbors";
 import { cn, useLocalStorageState, usePageTitle } from "../lib/utils";
 import { PageHeader, ProgressBar } from "../components/ui";
 import SmartImage from "../components/SmartImage";

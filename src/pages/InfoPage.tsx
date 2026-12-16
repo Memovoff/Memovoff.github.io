@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, FileText } from "lucide-react";
-import { infoPages, pages } from "../lib/data";
+import { infoPages } from "../lib/data/info";
 import { usePageTitle } from "../lib/utils";
 import ContentHtml from "../components/ContentHtml";
 
@@ -14,7 +14,7 @@ const infoTitles: Record<string, string> = {
 };
 
 export default function InfoPage({ slug }: { slug: string }) {
-  const page = infoPages[slug] || pages[slug];
+  const page = infoPages[slug];
   const title = page?.title || infoTitles[slug] || slug;
   usePageTitle(title);
 

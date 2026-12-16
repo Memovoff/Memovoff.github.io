@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Search, Sparkles, X } from "lucide-react";
-import { neighbors, planetLabel } from "../lib/data";
+import { neighbors } from "../lib/data/neighbors";
+import { planetLabel } from "../lib/data/meta";
 import { cn, norm, usePageTitle } from "../lib/utils";
 import { PageHeader } from "../components/ui";
 import SmartImage from "../components/SmartImage";

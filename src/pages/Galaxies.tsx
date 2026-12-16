@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Globe2 } from "lucide-react";
-import { galaxies, neighborBySlug } from "../lib/data";
+import { galaxies } from "../lib/data/galaxies";
+import { neighborBySlug } from "../lib/data/neighbors";
 import { accent, cn, usePageTitle } from "../lib/utils";
 import { PageHeader } from "../components/ui";
 import SmartImage from "../components/SmartImage";

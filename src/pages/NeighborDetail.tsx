@@ -1,6 +1,9 @@
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, CalendarDays, Gift, Globe2, Home, Sparkles, ThumbsDown, ThumbsUp, Heart } from "lucide-react";
-import { galaxies, neighborBySlug, planetLabel } from "../lib/data";
+import { galaxies } from "../lib/data/galaxies";
+import { planetLabel } from "../lib/data/meta";
+import { loadNeighborContent, neighborBySlug } from "../lib/data/neighbors";
 import { cn, usePageTitle } from "../lib/utils";
 import ContentHtml from "../components/ContentHtml";
 import SmartImage from "../components/SmartImage";
@@ -17,6 +20,20 @@ export default function NeighborDetail() {
   const { slug = "" } = useParams();
   const n = neighborBySlug.get(slug);
   usePageTitle(n ? n.name : "Сосед не найден");
+  const [content, setContent] = useState<string | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    setContent(null);
+    if (n) {
+      loadNeighborContent(n.slug).then((html) => {
+        if (alive) setContent(html);
+      });
+    }
+    return () => {
+      alive = false;
+    };
+  }, [n]);
 
   if (!n) {
     return (
@@ -163,12 +180,17 @@ export default function NeighborDetail() {
         </section>
       )}
 
-      {/* CONTENT */}
-      {n.content && (
-        <section className="mt-8">
-          <ContentHtml html={n.content} className="prose-article neighbor-page" />
-        </section>
-      )}
+      {/* CONTENT (loaded lazily, per neighbor) */}
+      <section className="mt-8">
+        {content === null ? (
+          <div className="card flex flex-wrap items-center gap-3 p-6 text-sm font-semibold text-muted" aria-busy="true">
+            <span className="h-5 w-5 animate-spin rounded-full border-2 border-line border-t-primary" aria-hidden />
+            Загружаем подробное описание {n.name}…
+          </div>
+        ) : content ? (
+          <ContentHtml html={content} className="prose-article neighbor-page" />
+        ) : null}
+      </section>
     </div>
   );
 }

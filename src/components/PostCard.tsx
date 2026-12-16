@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, CalendarDays, Clock } from "lucide-react";
-import type { Post } from "../lib/types";
-import { cn, formatDateRu, readingTime } from "../lib/utils";
+import type { PostLite } from "../lib/data/posts";
+import { cn, formatDateRu } from "../lib/utils";
 import SmartImage from "./SmartImage";
 
 const catTone: Record<string, string> = {
@@ -19,7 +19,7 @@ export function CategoryChip({ cat }: { cat: string }) {
   );
 }
 
-export default function PostCard({ post, featured = false }: { post: Post; featured?: boolean }) {
+export default function PostCard({ post, featured = false }: { post: PostLite; featured?: boolean }) {
   return (
     <Link
       to={`/articles/${post.slug}`}
@@ -50,7 +50,7 @@ export default function PostCard({ post, featured = false }: { post: Post; featu
           </span>
           <span className="inline-flex items-center gap-1.5">
             <Clock className="h-3.5 w-3.5" />
-            {readingTime(post.content)} мин чтения
+            {post.readMin} мин чтения
           </span>
         </div>
         <h3 className={cn("font-display font-bold leading-snug text-fg transition-colors group-hover:text-primary", featured ? "text-xl sm:text-2xl" : "text-[16.5px]")}>

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Sparkles, Star, Trophy } from "lucide-react";
-import { tierPopular } from "../lib/data";
+import { tierPopular } from "../lib/data/tiers";
 import { PageHeader } from "../components/ui";
 
 const U = "https://petithub.ru/wp-content/uploads";
