@@ -6,8 +6,8 @@ import { cn, usePageTitle } from "../lib/utils";
 import { PageHeader } from "../components/ui";
 import SmartImage from "../components/SmartImage";
 
-const U = "https://petithub.ru/wp-content/uploads";
-const medalTone = ["from-[#ffd76a] to-[#e2a43a]", "from-[#d7e1f5] to-[#9aa9c4]", "from-[#f0a878] to-[#c47645]"];
+const U = "/media";
+const medalTone = ["from-amber to-amber", "from-slate to-slate", "from-coral to-coral"];
 
 export default function TierPopular() {
   usePageTitle("Тир-лист по популярности");
@@ -41,25 +41,25 @@ export default function TierPopular() {
               to={`/neighbors/${n.slug}`}
               className={cn(
                 "card card-hover group relative overflow-hidden p-5 text-center",
-                rank === 1 ? "sm:order-2 sm:pb-9 ring-1 ring-[#ffd76a]/40" : rank === 2 ? "sm:order-1" : "sm:order-3"
+                rank === 1 ? "sm:order-2 sm:pb-9 ring-1 ring-amber/40" : rank === 2 ? "sm:order-1" : "sm:order-3"
               )}
             >
-              <div className="pointer-events-none absolute -top-12 left-1/2 h-36 w-36 -translate-x-1/2 rounded-full bg-[#f5b942]/20 blur-3xl" />
+              <div className="pointer-events-none absolute -top-12 left-1/2 h-36 w-36 -translate-x-1/2 rounded-full bg-amber/20 blur-3xl" />
               <div className="relative mx-auto mb-3 flex items-center justify-center gap-2">
-                <span className={cn("grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br font-display text-sm font-extrabold text-[#1a1430] shadow-lg", medalTone[rank - 1])}>
+                <span className={cn("grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br font-display text-sm font-extrabold text-bg shadow-lg", medalTone[rank - 1])}>
                   {rank}
                 </span>
-                {rank === 1 && <Crown className="h-5 w-5 text-[#ffd76a]" />}
-                {rank === 2 && <Medal className="h-4 w-4 text-[#cbd8ee]" />}
-                {rank === 3 && <Medal className="h-4 w-4 text-[#e6a274]" />}
+                {rank === 1 && <Crown className="h-5 w-5 text-amber" />}
+                {rank === 2 && <Medal className="h-4 w-4 text-slate" />}
+                {rank === 3 && <Medal className="h-4 w-4 text-coral" />}
               </div>
               <div className="relative mx-auto w-fit">
-                <div className={cn("rounded-full bg-gradient-to-br p-[3px]", rank === 1 ? "from-[#ffd76a] to-[#e2a43a]" : rank === 2 ? "from-[#d7e1f5] to-[#9aa9c4]" : "from-[#f0a878] to-[#c47645]")}>
+                <div className={cn("rounded-full bg-gradient-to-br p-[3px]", rank === 1 ? "from-amber to-amber" : rank === 2 ? "from-slate to-slate" : "from-coral to-coral")}>
                   <SmartImage src={nb?.icon || n.icon} alt={n.name} className={cn("rounded-full border-[3px] border-bg", rank === 1 ? "h-24 w-24" : "h-20 w-20")} imgClassName="object-cover" />
                 </div>
               </div>
               <h3 className={cn("relative mt-4 font-display font-bold group-hover:text-primary", rank === 1 ? "text-xl" : "text-lg")}>{n.name}</h3>
-              <div className="relative mt-1 inline-flex items-center gap-1.5 rounded-full border border-[#f5b942]/35 bg-[#f5b942]/12 px-3 py-0.5 text-[12px] font-bold text-[#ffd27a]">
+              <div className="relative mt-1 inline-flex items-center gap-1.5 rounded-full border border-amber/35 bg-amber/12 px-3 py-0.5 text-[12px] font-bold text-amber">
                 <Star className="h-3 w-3" /> {n.votes} голосов
               </div>
             </Link>
@@ -74,7 +74,7 @@ export default function TierPopular() {
           const pct = Math.round((n.votes / max) * 100);
           const nb = neighborBySlug.get(n.slug);
           return (
-            <Link key={n.slug} to={`/neighbors/${n.slug}`} className="group flex items-center gap-3.5 rounded-2xl px-2 py-3.5 transition-colors hover:bg-white/[0.04] sm:gap-4 sm:px-4">
+            <Link key={n.slug} to={`/neighbors/${n.slug}`} className="group flex items-center gap-3.5 rounded-2xl px-2 py-3.5 transition-colors hover:bg-surface-3 sm:gap-4 sm:px-4">
               <span className="w-7 shrink-0 text-center font-display text-base font-bold text-muted">{rank}</span>
               <SmartImage src={nb?.icon || n.icon} alt={n.name} className="h-12 w-12 shrink-0 rounded-full border border-line" imgClassName="object-cover" />
               <div className="min-w-0 flex-1">
@@ -87,8 +87,8 @@ export default function TierPopular() {
                     <Star className="h-3.5 w-3.5" /> {n.votes}
                   </div>
                 </div>
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/8">
-                  <div className="h-full rounded-full bg-gradient-to-r from-[#7f9dff] via-[#b69cff] to-[#ff9bd2] transition-[width] duration-700" style={{ width: `${pct}%` }} />
+                <div className="mt-2 h-2 overflow-hidden rounded-full bg-fg/8">
+                  <div className="h-full rounded-full bg-gradient-to-r from-iris via-iris to-pink transition-[width] duration-700" style={{ width: `${pct}%` }} />
                 </div>
               </div>
             </Link>

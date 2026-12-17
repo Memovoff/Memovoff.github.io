@@ -25,7 +25,7 @@ export default function CollectionsHub() {
               <div className={cn("pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-gradient-to-br blur-3xl", a.glow, "to-transparent")} />
               <div className="relative flex items-start justify-between gap-3">
                 <SmartImage src={c.icon} alt={c.title} className={cn("h-16 w-16 rounded-2xl border", a.border, a.bg)} imgClassName="object-contain p-2" />
-                <span className="rounded-full border border-line bg-white/5 px-2.5 py-1 text-[11.5px] font-bold text-muted">
+                <span className="rounded-full border border-line bg-fg/5 px-2.5 py-1 text-[11.5px] font-bold text-muted">
                   {c.total} {plural(c.total, ["предмет", "предмета", "предметов"])}
                 </span>
               </div>

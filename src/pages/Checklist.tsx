@@ -7,7 +7,7 @@ import { cn, useLocalStorageState, usePageTitle } from "../lib/utils";
 import { PageHeader, ProgressBar } from "../components/ui";
 import SmartImage from "../components/SmartImage";
 
-const U = "https://petithub.ru/wp-content/uploads";
+const U = "/media";
 const MAX_TRUST = 8;
 
 type CardState = { trust: number; fav?: boolean };
@@ -80,8 +80,8 @@ export default function Checklist() {
               key={c.id}
               className={cn(
                 "card relative flex flex-col overflow-hidden transition-colors",
-                isMax && "border-[#3ddc97]/45",
-                cs.fav && "ring-1 ring-[#ff77c2]/45"
+                isMax && "border-ok/45",
+                cs.fav && "ring-1 ring-pink/45"
               )}
             >
               <button
@@ -93,8 +93,8 @@ export default function Checklist() {
                 className={cn(
                   "absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full border backdrop-blur transition-all",
                   cs.fav
-                    ? "border-[#ff77c2]/60 bg-[#ff77c2]/25 text-[#ff9bd2] shadow-lg shadow-[#ff77c2]/20"
-                    : "border-line bg-bg/60 text-muted hover:border-[#ff77c2]/50 hover:text-[#ff9bd2]"
+                    ? "border-pink/70 bg-black/45 text-pink shadow-lg shadow-pink/25"
+                    : "border-white/25 bg-black/35 text-white/90 hover:border-pink/60 hover:text-pink"
                 )}
               >
                 <Heart className={cn("h-4 w-4", cs.fav && "fill-current")} />
@@ -102,13 +102,13 @@ export default function Checklist() {
 
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-b from-primary/15 via-surface-2 to-surface">
                 <SmartImage src={c.image} alt={c.name} className="h-full w-full" imgClassName="object-cover object-top transition-transform duration-500 hover:scale-[1.04]" />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0b1026]/85 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
                 <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-2">
                   <h2 className="font-display text-lg font-bold leading-tight text-white drop-shadow">{c.name}</h2>
-                  {nb && <span className="shrink-0 rounded-full border border-white/20 bg-black/35 px-2 py-0.5 text-[10.5px] font-bold text-white/85 backdrop-blur">профиль →</span>}
+                  {nb && <span className="shrink-0 rounded-full border border-white/25 bg-black/35 px-2 py-0.5 text-[10.5px] font-bold text-white/90 backdrop-blur">профиль →</span>}
                 </div>
                 {isMax && (
-                  <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full border border-[#3ddc97]/50 bg-[#0d2c25]/85 px-2.5 py-1 text-[11px] font-bold text-[#8af0c4] backdrop-blur">
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full border border-ok/50 bg-bg/85 px-2.5 py-1 text-[11px] font-bold text-ok backdrop-blur">
                     <Sparkles className="h-3 w-3" /> Макс. доверие
                   </span>
                 )}
@@ -117,7 +117,7 @@ export default function Checklist() {
               <div className="flex flex-1 flex-col p-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-muted">Доверие</span>
-                  <span className={cn("font-display text-lg font-bold leading-none", isMax ? "text-[#8af0c4]" : "text-fg")}>
+                  <span className={cn("font-display text-lg font-bold leading-none", isMax ? "text-ok" : "text-fg")}>
                     {trust}
                     <span className="text-[12px] font-semibold text-muted"> / {MAX_TRUST}</span>
                   </span>
@@ -138,9 +138,9 @@ export default function Checklist() {
                           "h-6 flex-1 rounded-md border transition-all",
                           filled
                             ? isMax
-                              ? "border-[#3ddc97]/70 bg-gradient-to-t from-[#2dd4bf] to-[#8af0c4]"
-                              : "border-primary/60 bg-gradient-to-t from-[#5b7cff] to-[#9db4ff]"
-                            : "border-line bg-white/[0.04] hover:border-line-strong hover:bg-white/[0.09]"
+                              ? "border-ok/70 bg-gradient-to-t from-teal to-ok"
+                              : "border-primary/60 bg-gradient-to-t from-iris to-iris"
+                            : "border-line bg-surface-3 hover:border-line-strong hover:bg-surface-2"
                         )}
                       />
                     );
@@ -172,7 +172,7 @@ export default function Checklist() {
                 {nb && (
                   <Link
                     to={`/neighbors/${nb.slug}`}
-                    className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-white/[0.03] py-2 text-[12.5px] font-bold text-muted transition-colors hover:border-line-strong hover:text-primary"
+                    className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-surface-3 py-2 text-[12.5px] font-bold text-muted transition-colors hover:border-line-strong hover:text-primary"
                   >
                     Открыть профиль <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -183,7 +183,7 @@ export default function Checklist() {
         })}
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white/[0.03] p-4 text-[13px] text-muted">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface-3 p-4 text-[13px] text-muted">
         <span className="inline-flex items-center gap-2">
           <Users className="h-4 w-4 text-primary" /> Отмечайте доверие по мере общения с соседями — данные хранятся только в вашем браузере.
         </span>

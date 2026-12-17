@@ -5,8 +5,8 @@ import { usePageTitle } from "../lib/utils";
 import ContentHtml from "../components/ContentHtml";
 
 const infoTitles: Record<string, string> = {
-  about: "О Petit HUB",
-  ad: "Реклама на сайте",
+  about: "О Планетарии",
+  ad: "Реклама и сотрудничество",
   partners: "Партнёрам",
   contacts: "Контакты",
   "privacy-policy": "Политика обработки персональных данных",
@@ -35,7 +35,7 @@ export default function InfoPage({ slug }: { slug: string }) {
     <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="card overflow-hidden p-6 sm:p-9">
         <div className="mb-6 flex items-center gap-3 border-b border-line pb-5">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-line bg-white/5 text-primary">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-line bg-fg/5 text-primary">
             <FileText className="h-5 w-5" />
           </span>
           <div>

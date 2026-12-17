@@ -6,7 +6,7 @@ import { cn, usePageTitle } from "../lib/utils";
 import { PageHeader } from "../components/ui";
 import SmartImage from "../components/SmartImage";
 
-const U = "https://petithub.ru/wp-content/uploads";
+const U = "/media";
 
 export default function Updates() {
   usePageTitle("Список обновлений");
@@ -37,7 +37,7 @@ export default function Updates() {
                       v{u.version}
                     </span>
                     {idx === 0 && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[#f5b942]/40 bg-[#f5b942]/12 px-2.5 py-0.5 text-[11px] font-bold text-[#ffd27a]">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-amber/40 bg-amber/12 px-2.5 py-0.5 text-[11px] font-bold text-amber">
                         <Sparkles className="h-3 w-3" /> Последнее
                       </span>
                     )}

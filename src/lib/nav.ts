@@ -1,7 +1,7 @@
 export type NavLink = { label: string; to: string; icon: string; desc?: string };
 export type NavGroup = { label: string; icon: string; links: NavLink[]; to?: string; accent: string };
 
-const U = "https://petithub.ru/wp-content/uploads";
+const U = "/media";
 
 export const navGroups: NavGroup[] = [
   {

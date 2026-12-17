@@ -9,11 +9,11 @@ import ContentHtml from "../components/ContentHtml";
 import SmartImage from "../components/SmartImage";
 
 const planetTone: Record<string, { chip: string; text: string; glow: string; grad: string }> = {
-  hexia: { chip: "bg-[#8b6cff]/15 border-[#8b6cff]/40", text: "text-[#b7a6ff]", glow: "bg-[#8b6cff]/30", grad: "from-[#8b6cff]/30 via-[#8b6cff]/5 to-transparent" },
-  taffe: { chip: "bg-[#4cb8ff]/15 border-[#4cb8ff]/40", text: "text-[#7fd6ff]", glow: "bg-[#4cb8ff]/30", grad: "from-[#4cb8ff]/30 via-[#4cb8ff]/5 to-transparent" },
-  norvanya: { chip: "bg-[#2dd4bf]/15 border-[#2dd4bf]/40", text: "text-[#6ee7c8]", glow: "bg-[#2dd4bf]/30", grad: "from-[#2dd4bf]/30 via-[#2dd4bf]/5 to-transparent" },
-  pashah: { chip: "bg-[#f5b942]/15 border-[#f5b942]/40", text: "text-[#ffd27a]", glow: "bg-[#f5b942]/30", grad: "from-[#f5b942]/30 via-[#f5b942]/5 to-transparent" },
-  npc: { chip: "bg-[#8fa0c7]/15 border-[#8fa0c7]/40", text: "text-[#b7c3dd]", glow: "bg-[#8fa0c7]/25", grad: "from-[#8fa0c7]/25 via-[#8fa0c7]/5 to-transparent" },
+  hexia: { chip: "bg-iris/15 border-iris/40", text: "text-iris", glow: "bg-iris/30", grad: "from-iris/30 via-iris/5 to-transparent" },
+  taffe: { chip: "bg-sky/15 border-sky/40", text: "text-sky", glow: "bg-sky/30", grad: "from-sky/30 via-sky/5 to-transparent" },
+  norvanya: { chip: "bg-teal/15 border-teal/40", text: "text-teal", glow: "bg-teal/30", grad: "from-teal/30 via-teal/5 to-transparent" },
+  pashah: { chip: "bg-amber/15 border-amber/40", text: "text-amber", glow: "bg-amber/30", grad: "from-amber/30 via-amber/5 to-transparent" },
+  npc: { chip: "bg-slate/15 border-slate/40", text: "text-slate", glow: "bg-slate/25", grad: "from-slate/25 via-slate/5 to-transparent" },
 };
 
 export default function NeighborDetail() {
@@ -68,28 +68,28 @@ export default function NeighborDetail() {
                 <span className="h-1.5 w-1.5 rounded-full bg-current" /> {planetLabel(n.planet)}
               </span>
               {n.isNew && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#f5b942]/45 bg-[#f5b942]/15 px-3 py-1 text-[12px] font-bold text-[#ffd27a]">
+                <span className="inline-flex items-center gap-1 rounded-full border border-amber/45 bg-amber/15 px-3 py-1 text-[12px] font-bold text-amber">
                   <Sparkles className="h-3.5 w-3.5" /> Новый сосед
                 </span>
               )}
-              {n.isNpc && <span className="rounded-full border border-line bg-white/5 px-3 py-1 text-[12px] font-bold text-muted">NPC</span>}
-              {n.isLegendary && <span className="rounded-full border border-[#ff77c2]/45 bg-[#ff77c2]/15 px-3 py-1 text-[12px] font-bold text-[#ffa6d6]">Легендарный</span>}
+              {n.isNpc && <span className="rounded-full border border-line bg-fg/5 px-3 py-1 text-[12px] font-bold text-muted">NPC</span>}
+              {n.isLegendary && <span className="rounded-full border border-pink/45 bg-pink/15 px-3 py-1 text-[12px] font-bold text-pink">Легендарный</span>}
             </div>
             <h1 className="mt-4 font-display text-4xl font-extrabold leading-none sm:text-5xl">{n.name}</h1>
             {n.role && <p className="mt-3 text-[15px] font-semibold text-muted">{n.role}</p>}
 
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl border border-line bg-white/[0.04] p-3.5">
+              <div className="rounded-2xl border border-line bg-surface-3 p-3.5">
                 <CalendarDays className="h-4 w-4 text-primary" />
                 <div className="mt-2 text-[11px] font-bold uppercase tracking-wider text-muted">День рождения</div>
                 <div className="mt-0.5 text-sm font-bold">{n.birthdayText || "—"}</div>
               </div>
-              <div className="rounded-2xl border border-line bg-white/[0.04] p-3.5">
+              <div className="rounded-2xl border border-line bg-surface-3 p-3.5">
                 <Globe2 className="h-4 w-4 text-primary" />
                 <div className="mt-2 text-[11px] font-bold uppercase tracking-wider text-muted">Галактика</div>
                 <div className="mt-0.5 text-sm font-bold">{n.galaxyName || planetLabel(n.planet)}</div>
               </div>
-              <div className="rounded-2xl border border-line bg-white/[0.04] p-3.5">
+              <div className="rounded-2xl border border-line bg-surface-3 p-3.5">
                 <Home className="h-4 w-4 text-primary" />
                 <div className="mt-2 text-[11px] font-bold uppercase tracking-wider text-muted">Комплект мебели</div>
                 <div className="mt-0.5 text-sm font-bold">{n.furnitureSet || "—"}</div>
@@ -130,7 +130,7 @@ export default function NeighborDetail() {
           <div className="grid gap-4 lg:grid-cols-3">
             {n.loves && n.loves.length > 0 && (
               <div className="card p-5">
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#ff77c2]/35 bg-[#ff77c2]/12 px-3 py-1 text-[12px] font-bold text-[#ffa6d6]">
+                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-pink/35 bg-pink/12 px-3 py-1 text-[12px] font-bold text-pink">
                   <Heart className="h-3.5 w-3.5" /> Любит
                 </div>
                 <ul className="space-y-3">
@@ -150,12 +150,12 @@ export default function NeighborDetail() {
             )}
             {n.likes && n.likes.length > 0 && (
               <div className="card p-5">
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#3ddc97]/35 bg-[#3ddc97]/12 px-3 py-1 text-[12px] font-bold text-[#8af0c4]">
+                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-ok/35 bg-ok/12 px-3 py-1 text-[12px] font-bold text-ok">
                   <ThumbsUp className="h-3.5 w-3.5" /> Нравится
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {n.likes.map((x) => (
-                    <span key={x} className="rounded-full border border-line bg-white/[0.04] px-3 py-1.5 text-[12.5px] font-semibold">
+                    <span key={x} className="rounded-full border border-line bg-surface-3 px-3 py-1.5 text-[12.5px] font-semibold">
                       {x}
                     </span>
                   ))}
@@ -164,12 +164,12 @@ export default function NeighborDetail() {
             )}
             {n.dislikes && n.dislikes.length > 0 && (
               <div className="card p-5">
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#ff6b81]/35 bg-[#ff6b81]/12 px-3 py-1 text-[12px] font-bold text-[#ffa6b6]">
+                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-rose/35 bg-rose/12 px-3 py-1 text-[12px] font-bold text-rose">
                   <ThumbsDown className="h-3.5 w-3.5" /> Не нравится
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {n.dislikes.map((x) => (
-                    <span key={x} className="rounded-full border border-line bg-white/[0.04] px-3 py-1.5 text-[12.5px] font-semibold">
+                    <span key={x} className="rounded-full border border-line bg-surface-3 px-3 py-1.5 text-[12.5px] font-semibold">
                       {x}
                     </span>
                   ))}

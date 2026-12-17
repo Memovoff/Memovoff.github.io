@@ -6,13 +6,13 @@ import { cn, usePageTitle } from "../lib/utils";
 import { PageHeader } from "../components/ui";
 import SmartImage from "../components/SmartImage";
 
-const U = "https://petithub.ru/wp-content/uploads";
+const U = "/media";
 
 const tierStyle: Record<string, { box: string; badge: string; glow: string; label: string }> = {
-  T0: { box: "border-[#ff77c2]/40", badge: "from-[#ff77c2] to-[#c94b97] text-[#2a0a1e]", glow: "bg-[#ff77c2]/20", label: "Мета" },
-  T1: { box: "border-[#f5b942]/40", badge: "from-[#ffd27a] to-[#e0a02c] text-[#2c1d00]", glow: "bg-[#f5b942]/20", label: "Очень сильные" },
-  T2: { box: "border-[#4cb8ff]/40", badge: "from-[#7fd6ff] to-[#2e90e0] text-[#042033]", glow: "bg-[#4cb8ff]/20", label: "Хорошие" },
-  T3: { box: "border-[#8fa0c7]/40", badge: "from-[#b8c4dd] to-[#7c8cae] text-[#101830]", glow: "bg-[#8fa0c7]/20", label: "Ситуативные" },
+  T0: { box: "border-pink/40", badge: "from-pink to-pink text-bg", glow: "bg-pink/20", label: "Мета" },
+  T1: { box: "border-amber/40", badge: "from-amber to-amber text-bg", glow: "bg-amber/20", label: "Очень сильные" },
+  T2: { box: "border-sky/40", badge: "from-sky to-primary text-bg", glow: "bg-sky/20", label: "Хорошие" },
+  T3: { box: "border-slate/40", badge: "from-slate to-slate text-bg", glow: "bg-slate/20", label: "Ситуативные" },
 };
 
 export default function TierUtility() {
@@ -43,7 +43,7 @@ export default function TierUtility() {
                   {g.tier}
                 </span>
                 <span className="text-sm font-bold text-fg">{st.label}</span>
-                <span className="ml-auto rounded-full border border-line bg-white/5 px-3 py-1 text-[12px] font-bold text-muted">
+                <span className="ml-auto rounded-full border border-line bg-fg/5 px-3 py-1 text-[12px] font-bold text-muted">
                   {g.items.length} соседей
                 </span>
               </div>
@@ -55,7 +55,7 @@ export default function TierUtility() {
                     <Link
                       key={it.slug}
                       to={`/neighbors/${it.slug}`}
-                      className="group flex items-center gap-3.5 rounded-2xl border border-line bg-white/[0.03] p-3 transition-colors hover:border-line-strong hover:bg-white/[0.06]"
+                      className="group flex items-center gap-3.5 rounded-2xl border border-line bg-surface-3 p-3 transition-colors hover:border-line-strong hover:bg-surface-2"
                     >
                       <SmartImage src={nb?.icon || it.icon} alt={it.name} className="h-14 w-14 shrink-0 rounded-full border-2 border-line" imgClassName="object-cover" />
                       <div className="min-w-0">
@@ -71,7 +71,7 @@ export default function TierUtility() {
         })}
       </div>
 
-      <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-line bg-white/[0.03] p-4 text-[13px] leading-relaxed text-muted">
+      <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-line bg-surface-3 p-4 text-[13px] leading-relaxed text-muted">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
         <p>Тир-лист отражает полезность способностей соседей в игровых активностях и может меняться с обновлениями игры.</p>
       </div>

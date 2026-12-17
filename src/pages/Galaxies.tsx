@@ -32,7 +32,7 @@ export default function Galaxies() {
                     <div className={cn("mt-1 text-[12.5px] font-bold", a.text)}>{g.neighbors.length} соседей</div>
                   </div>
                 </div>
-                <span className="grid h-10 w-10 place-items-center rounded-full border border-line bg-white/5 text-muted transition-colors group-hover:border-primary/50 group-hover:text-fg">
+                <span className="grid h-10 w-10 place-items-center rounded-full border border-line bg-fg/5 text-muted transition-colors group-hover:border-primary/50 group-hover:text-fg">
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </div>

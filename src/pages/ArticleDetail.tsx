@@ -126,11 +126,11 @@ export default function ArticleDetail() {
           <div className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1fr)_250px]">
             {content === null ? (
               <div className="min-w-0 space-y-3" aria-busy="true">
-                <div className="h-5 w-2/3 animate-pulse rounded-lg bg-white/8" />
-                <div className="h-3.5 w-full animate-pulse rounded-lg bg-white/6" />
-                <div className="h-3.5 w-11/12 animate-pulse rounded-lg bg-white/6" />
-                <div className="h-3.5 w-4/5 animate-pulse rounded-lg bg-white/6" />
-                <div className="h-44 w-full animate-pulse rounded-2xl bg-white/5" />
+                <div className="h-5 w-2/3 animate-pulse rounded-lg bg-fg/8" />
+                <div className="h-3.5 w-full animate-pulse rounded-lg bg-fg/6" />
+                <div className="h-3.5 w-11/12 animate-pulse rounded-lg bg-fg/6" />
+                <div className="h-3.5 w-4/5 animate-pulse rounded-lg bg-fg/6" />
+                <div className="h-44 w-full animate-pulse rounded-2xl bg-fg/5" />
                 <div className="text-[12.5px] font-semibold text-muted">Загружаем статью…</div>
               </div>
             ) : (

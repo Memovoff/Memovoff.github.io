@@ -109,7 +109,7 @@ function IslandPanel({
         )}
 
         {puzzle && (puzzleText || puzzleSolution || puzzleImages.length > 0) && (
-          <div className="rounded-2xl border border-line bg-white/[0.03] p-4">
+          <div className="rounded-2xl border border-line bg-surface-3 p-4">
             <div className="mb-2.5 flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-muted">
               <Sparkles className="h-3.5 w-3.5 text-accent" /> Загадка островка
             </div>
@@ -141,7 +141,7 @@ function IslandPanel({
                   {showSolution ? "Скрыть решение" : "Показать решение"}
                 </button>
                 {showSolution && (
-                  <div className="mt-3 rounded-xl border border-[#3ddc97]/35 bg-[#3ddc97]/[0.08] p-3 text-[13px] leading-relaxed text-fg/90">
+                  <div className="mt-3 rounded-xl border border-ok/35 bg-ok/[0.08] p-3 text-[13px] leading-relaxed text-fg/90">
                     {puzzleSolution}
                   </div>
                 )}
@@ -154,7 +154,7 @@ function IslandPanel({
           <div>
             <div className="mb-1 flex items-center justify-between gap-2">
               <h3 className="font-display text-base font-bold">Коллекции на островке</h3>
-              <span className="rounded-full border border-line bg-white/5 px-2.5 py-0.5 text-[11.5px] font-bold text-muted">
+              <span className="rounded-full border border-line bg-fg/5 px-2.5 py-0.5 text-[11.5px] font-bold text-muted">
                 {islandFound} / {islandKeys.length}
               </span>
             </div>
@@ -180,8 +180,8 @@ function IslandPanel({
                           className={cn(
                             "flex items-center gap-2.5 rounded-xl border p-2 text-left transition-all",
                             isFound
-                              ? "border-[#3ddc97]/45 bg-[#3ddc97]/[0.08] opacity-75"
-                              : "border-line bg-white/[0.03] hover:border-line-strong hover:bg-white/[0.06]"
+                              ? "border-ok/45 bg-ok/[0.08] opacity-75"
+                              : "border-line bg-surface-3 hover:border-line-strong hover:bg-surface-2"
                           )}
                         >
                           <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-lg border border-line bg-surface-2">
@@ -195,7 +195,7 @@ function IslandPanel({
                           <span
                             className={cn(
                               "grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 transition-colors",
-                              isFound ? "border-[#3ddc97] bg-[#3ddc97] text-[#06281d]" : "border-line-strong text-transparent"
+                              isFound ? "border-ok bg-ok text-bg" : "border-line-strong text-transparent"
                             )}
                           >
                             <Check className="h-3 w-3" />
@@ -299,7 +299,7 @@ export default function InteractiveMap() {
           {zones.map((z) => (
             <button key={z.id} type="button" onClick={() => setZoneId(z.id)} className={cn("pill-tab inline-flex shrink-0 items-center gap-2", z.id === zone.id && "active")}>
               {z.name}
-              <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10.5px] font-bold opacity-80">
+              <span className="rounded-full bg-fg/10 px-1.5 py-0.5 text-[10.5px] font-bold opacity-80">
                 {(zoneStats[z.id]?.found || 0)}/{(zoneStats[z.id]?.total || 0)}
               </span>
             </button>
@@ -311,7 +311,7 @@ export default function InteractiveMap() {
         {/* MAP */}
         <div className="space-y-4">
           <div className="card relative overflow-hidden p-2 sm:p-3">
-            <div className="relative overflow-hidden rounded-[20px] border border-line bg-[#081029]">
+            <div className="relative overflow-hidden rounded-[20px] border border-line bg-surface-2">
               {zone.mapImage && !mapFailed ? (
                 <img
                   src={zone.mapImage}
@@ -322,10 +322,10 @@ export default function InteractiveMap() {
                   onError={() => setMapFailed(true)}
                 />
               ) : (
-                <div className="grid aspect-[16/10] w-full place-items-center bg-gradient-to-br from-[#101c44] via-[#0a1230] to-[#1a1238] text-center">
+                <div className="grid aspect-[16/10] w-full place-items-center bg-gradient-to-br from-primary/12 via-surface-2 to-surface-2 text-center">
                   <div>
-                    <div className="text-4xl">🗺️</div>
-                    <p className="mt-2 px-6 text-sm text-white/60">Изображение карты не загрузилось, но островки и отметки доступны ниже на схеме.</p>
+                    <Compass className="mx-auto h-9 w-9 text-muted" />
+                    <p className="mt-2 px-6 text-sm text-muted">Изображение карты не загрузилось, но островки и отметки доступны ниже на схеме.</p>
                   </div>
                 </div>
               )}
@@ -347,7 +347,7 @@ export default function InteractiveMap() {
                   <span
                     className={cn(
                       "grid place-items-center rounded-full border bg-bg/75 p-1.5 shadow-xl backdrop-blur transition-transform duration-200 group-hover:scale-110",
-                      m.type === "transition" ? "border-[#ffd27a]/60 shadow-[#f5b942]/25" : "border-[#7fd6ff]/60 shadow-[#4cb8ff]/25"
+                      m.type === "transition" ? "border-amber/60 shadow-amber/25" : "border-sky/60 shadow-sky/25"
                     )}
                   >
                     {m.icon ? (
@@ -398,10 +398,10 @@ export default function InteractiveMap() {
                       className={cn(
                         "relative grid h-9 w-9 place-items-center rounded-full border-2 bg-bg/80 shadow-lg backdrop-blur sm:h-10 sm:w-10",
                         isSel
-                          ? "border-accent shadow-[0_0_0_4px_rgba(255,207,112,0.28),0_10px_25px_-8px_rgba(0,0,0,0.8)]"
+                          ? "border-accent ring-4 ring-accent/25 shadow-xl"
                           : allFound
-                            ? "border-[#3ddc97]/80"
-                            : "border-white/55 hover:border-primary"
+                            ? "border-ok/80"
+                            : "border-fg/40 hover:border-primary"
                       )}
                     >
                       {island.markerImage ? (
@@ -410,7 +410,7 @@ export default function InteractiveMap() {
                         <span className="text-base">🏝️</span>
                       )}
                       {allFound && (
-                        <span className="absolute -right-1 -top-1 grid h-4 w-4 place-items-center rounded-full bg-[#3ddc97] text-[#06281d] shadow">
+                        <span className="absolute -right-1 -top-1 grid h-4 w-4 place-items-center rounded-full bg-ok text-bg shadow">
                           <Check className="h-2.5 w-2.5" />
                         </span>
                       )}
@@ -432,7 +432,7 @@ export default function InteractiveMap() {
                 <div className="absolute bottom-3 left-3 right-3 z-30 flex items-start gap-2.5 rounded-2xl border border-line bg-bg/95 p-3 text-[12.5px] font-semibold text-fg shadow-2xl backdrop-blur">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky" />
                   <span className="flex-1">{markerInfo}</span>
-                  <button type="button" onClick={() => setMarkerInfo(null)} className="grid h-6 w-6 place-items-center rounded-full text-muted hover:bg-white/10 hover:text-fg" aria-label="Закрыть">
+                  <button type="button" onClick={() => setMarkerInfo(null)} className="grid h-6 w-6 place-items-center rounded-full text-muted hover:bg-fg/10 hover:text-fg" aria-label="Закрыть">
                     <X className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -477,11 +477,11 @@ export default function InteractiveMap() {
                       </>
                     );
                     return ours ? (
-                      <Link key={mn.id} to={`/neighbors/${ours.slug}`} className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] py-1 pl-1 pr-2.5 text-[12.5px] font-bold transition-colors hover:border-primary/45 hover:text-primary">
+                      <Link key={mn.id} to={`/neighbors/${ours.slug}`} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-3 py-1 pl-1 pr-2.5 text-[12.5px] font-bold transition-colors hover:border-primary/45 hover:text-primary">
                         {content}
                       </Link>
                     ) : (
-                      <span key={mn.id} className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] py-1 pl-1 pr-3 text-[12.5px] font-bold">
+                      <span key={mn.id} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-3 py-1 pl-1 pr-3 text-[12.5px] font-bold">
                         {content}
                       </span>
                     );
@@ -498,7 +498,7 @@ export default function InteractiveMap() {
             </div>
             <div className="flex flex-wrap gap-2">
               {legend.map(([key, v]) => (
-                <span key={key} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/[0.03] px-3 py-1 text-[12px] font-semibold">
+                <span key={key} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-3 px-3 py-1 text-[12px] font-semibold">
                   {v.icon && <span aria-hidden>{v.icon}</span>}
                   {v.title || key}
                 </span>
@@ -537,7 +537,7 @@ export default function InteractiveMap() {
                       key={island.id}
                       type="button"
                       onClick={() => setSelectedId(island.id)}
-                      className="flex w-full items-center gap-2.5 rounded-xl border border-line bg-white/[0.03] px-3 py-2.5 text-left text-[13px] font-bold transition-colors hover:border-primary/45 hover:bg-white/[0.06]"
+                      className="flex w-full items-center gap-2.5 rounded-xl border border-line bg-surface-3 px-3 py-2.5 text-left text-[13px] font-bold transition-colors hover:border-primary/45 hover:bg-surface-2"
                     >
                       {island.markerImage ? (
                         <img src={island.markerImage} alt="" className="h-6 w-6 shrink-0 object-contain" loading="lazy" />
@@ -545,7 +545,7 @@ export default function InteractiveMap() {
                         <span>🏝️</span>
                       )}
                       <span className="min-w-0 flex-1 truncate">{island.name}</span>
-                      <span className={cn("shrink-0 text-[11.5px] font-bold", f === items.length && items.length > 0 ? "text-[#3ddc97]" : "text-muted")}>
+                      <span className={cn("shrink-0 text-[11.5px] font-bold", f === items.length && items.length > 0 ? "text-ok" : "text-muted")}>
                         {f}/{items.length}
                       </span>
                       <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted" />

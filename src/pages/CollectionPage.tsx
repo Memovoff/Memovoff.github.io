@@ -42,21 +42,21 @@ function RecipeBody({ columns, cells }: { columns: string[]; cells: string[] }) 
     <div className="mt-2.5">
       <div className="flex flex-wrap gap-1.5">
         {inst && inst !== "—" && (
-          <span className="inline-flex items-center gap-1 rounded-full border border-line bg-white/5 px-2 py-0.5 text-[11px] font-bold text-muted">
+          <span className="inline-flex items-center gap-1 rounded-full border border-line bg-fg/5 px-2 py-0.5 text-[11px] font-bold text-muted">
             <ChefHat className="h-3 w-3" /> {inst}
           </span>
         )}
         {type && type !== "—" && (
-          <span className="rounded-full border border-[#ff8a3d]/35 bg-[#ff8a3d]/12 px-2 py-0.5 text-[11px] font-bold text-[#ffb16e]">{type}</span>
+          <span className="rounded-full border border-coral/35 bg-coral/12 px-2 py-0.5 text-[11px] font-bold text-coral">{type}</span>
         )}
         {quality && quality !== "—" && (
-          <span className="rounded-full border border-line bg-white/5 px-2 py-0.5 text-[11px] font-bold text-muted">{quality}</span>
+          <span className="rounded-full border border-line bg-fg/5 px-2 py-0.5 text-[11px] font-bold text-muted">{quality}</span>
         )}
       </div>
       {ings.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-1">
           {ings.map((ing, i) => (
-            <span key={i} className="rounded-lg border border-line bg-white/[0.03] px-1.5 py-0.5 text-[11px] font-semibold text-fg/80">
+            <span key={i} className="rounded-lg border border-line bg-surface-3 px-1.5 py-0.5 text-[11px] font-semibold text-fg/80">
               {ing}
             </span>
           ))}
@@ -161,7 +161,7 @@ function CollectionInner({ c }: { c: Collection }) {
                   setQuery("");
                   setVisible(PAGE_SIZE);
                 }}
-                className="absolute right-3 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-white/10 hover:text-fg"
+                className="absolute right-3 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-fg/10 hover:text-fg"
                 aria-label="Очистить поиск"
               >
                 <X className="h-3.5 w-3.5" />
@@ -272,7 +272,7 @@ function CollectionInner({ c }: { c: Collection }) {
                   key={it.id}
                   className={cn(
                     "card group relative flex flex-col p-3.5 transition-all",
-                    isDone ? "border-[#3ddc97]/45 bg-[#3ddc97]/[0.06]" : "hover:border-line-strong"
+                    isDone ? "border-ok/45 bg-ok/[0.06]" : "hover:border-line-strong"
                   )}
                 >
                   <div className="relative">
@@ -296,7 +296,7 @@ function CollectionInner({ c }: { c: Collection }) {
                       className={cn(
                         "absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full border-2 backdrop-blur transition-all",
                         isDone
-                          ? "border-[#3ddc97] bg-[#3ddc97] text-[#06281d] shadow-lg shadow-[#3ddc97]/30"
+                          ? "border-ok bg-ok text-bg shadow-lg shadow-ok/30"
                           : "border-line-strong bg-bg/70 text-muted hover:border-primary hover:text-fg"
                       )}
                     >

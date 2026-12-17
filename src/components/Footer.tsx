@@ -1,88 +1,87 @@
 import { Link } from "react-router-dom";
-import { Send, MessageCircle, Heart, ExternalLink } from "lucide-react";
+import { ArrowRight, Map as MapIcon, Search, Sparkles } from "lucide-react";
 import { footerColumns } from "../lib/nav";
+import { Brand } from "./Logo";
 
-const socials = [
-  { label: "Telegram", href: "https://t.me/PETITHUB_RU", icon: Send },
-  { label: "VK", href: "https://vk.com/petit.planet", icon: MessageCircle },
-  { label: "Boosty", href: "https://boosty.to/petithub", icon: Heart },
-];
+function FooterLink({ to, children }: { to: string; children: React.ReactNode }) {
+  return (
+    <Link to={to} className="text-[14px] font-medium text-muted transition-colors hover:text-fg">
+      {children}
+    </Link>
+  );
+}
 
 export default function Footer() {
   return (
-    <footer className="relative mt-20 border-t border-line bg-bg-soft/60 backdrop-blur-xl">
+    <footer className="relative mt-24 border-t border-line bg-bg-soft/60">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
         {/* CTA band */}
-        <div className="relative -mt-10 overflow-hidden rounded-[28px] border border-line bg-gradient-to-br from-[#1a2350] via-[#141b3c] to-[#221640] p-6 shadow-2xl shadow-black/30 sm:p-8">
-          <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-[#7f9dff]/30 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-20 left-1/3 h-44 w-44 rounded-full bg-[#ff77c2]/20 blur-3xl" />
-          <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+        <div className="footer-cta -mt-14 p-7 sm:p-10">
+          <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border border-white/10" />
+          <div className="pointer-events-none absolute -right-4 -top-10 h-44 w-44 rounded-full border border-white/10" />
+          <div className="relative flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
             <div>
-              <h2 className="font-display text-xl font-bold text-white sm:text-2xl">Будь в курсе жизни Petit Planet</h2>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/70">
-                Новости, гайды, промокоды и обновления базы знаний — в нашем Telegram-канале и сообществе. Присоединяйся!
+              <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-white/55">
+                <Sparkles className="h-3.5 w-3.5" />
+                Petit Planet
+              </div>
+              <h2 className="mt-2.5 max-w-xl font-display text-2xl font-bold leading-tight tracking-[-0.03em] text-white sm:text-[34px]">
+                Всё самое нужное о Petit Planet — в одном месте
+              </h2>
+              <p className="mt-3 max-w-xl text-[14.5px] leading-relaxed text-white/65">
+                Интерактивная карта, трекеры коллекций, чек-листы, подарки и свежие гайды. Выбирайте, с чего начать.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/8 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/16"
-                >
-                  <s.icon className="h-4 w-4" />
-                  {s.label}
-                  <ExternalLink className="h-3 w-3 opacity-60" />
-                </a>
-              ))}
+            <div className="flex flex-col gap-2.5 sm:flex-row md:flex-col lg:flex-row">
+              <Link to="/interactive-map" className="btn bg-white text-[#1d1d1f] hover:bg-white/90">
+                <MapIcon className="h-4 w-4" />
+                Открыть карту
+              </Link>
+              <Link to="/tools" className="btn border-fg/20 bg-fg/10 text-white hover:border-white/35 hover:bg-fg/15">
+                Все инструменты
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("ph:open-search"))}
+                className="btn border-fg/20 bg-fg/10 text-white hover:border-white/35 hover:bg-fg/15"
+              >
+                <Search className="h-4 w-4" />
+                Поиск
+              </button>
             </div>
           </div>
         </div>
 
         {/* columns */}
-        <div className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,minmax(0,1fr))]">
+        <div className="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.35fr_repeat(4,minmax(0,1fr))]">
           <div>
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#7f9dff] via-[#8b6cff] to-[#ff77c2] text-lg shadow-lg shadow-primary/30">
-                <span aria-hidden>🪐</span>
-              </span>
-              <span className="leading-none">
-                <span className="block font-display text-[15px] font-bold">Petit HUB</span>
-                <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.16em] text-muted">Petit Planet</span>
-              </span>
+            <Link to="/" className="inline-flex items-center">
+              <Brand />
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-              Фанатская база знаний по игре Petit Planet: гайды, интерактивная карта, чек-листы, трекеры коллекций и
-              сообщество игроков.
+            <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-muted">
+              Справочник по игре Petit Planet: гайды, интерактивная карта, чек-листы, трекеры коллекций и подарки.
             </p>
-            <div className="mt-5 flex gap-2">
-              {socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  title={s.label}
-                  className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-fg"
-                >
-                  <s.icon className="h-4 w-4" />
-                </a>
-              ))}
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Link to="/articles" className="chip transition-colors hover:border-line-strong hover:text-fg">
+                Гайды
+              </Link>
+              <Link to="/collections" className="chip transition-colors hover:border-line-strong hover:text-fg">
+                Коллекции
+              </Link>
+              <Link to="/neighbors" className="chip transition-colors hover:border-line-strong hover:text-fg">
+                Соседи
+              </Link>
             </div>
           </div>
 
           {footerColumns.map((col) => (
             <div key={col.title}>
-              <h3 className="mb-3.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-muted">{col.title}</h3>
+              <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">{col.title}</h3>
               <ul className="space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.to + l.label}>
-                    <Link to={l.to} className="text-sm font-semibold text-fg/85 transition-colors hover:text-primary">
-                      {l.label}
-                    </Link>
+                    <FooterLink to={l.to}>{l.label}</FooterLink>
                   </li>
                 ))}
               </ul>
@@ -91,8 +90,8 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-line py-6 text-[12.5px] text-muted md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} Petit HUB · Фанатский сайт, не связан с HoYoverse / miHoYo.</p>
-          <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+          <p>© {new Date().getFullYear()} Планетарий · гид по Petit Planet</p>
+          <div className="flex flex-wrap gap-x-5 gap-y-1.5">
             <Link to="/about" className="transition-colors hover:text-fg">О сайте</Link>
             <Link to="/contacts" className="transition-colors hover:text-fg">Контакты</Link>
             <Link to="/ad" className="transition-colors hover:text-fg">Реклама</Link>

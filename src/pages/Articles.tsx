@@ -40,7 +40,7 @@ export default function Articles() {
         eyebrow="База знаний"
         title="Статьи и гайды по Petit Planet"
         description="Новости, полезные руководства, информация о персонажах и разборы обновлений. Всё, что поможет комфортно играть и ничего не пропустить."
-        icon={<img src="https://petithub.ru/wp-content/uploads/2026/04/quill_pen__astrology_book_icon.webp" alt="" className="h-full w-full object-contain" />}
+        icon={<img src="/media/2026/04/quill_pen__astrology_book_icon.webp" alt="" className="h-full w-full object-contain" />}
       >
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative w-full lg:max-w-sm">
@@ -59,7 +59,7 @@ export default function Articles() {
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="absolute right-3 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-white/10 hover:text-fg"
+                className="absolute right-3 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-fg/10 hover:text-fg"
                 aria-label="Очистить поиск"
               >
                 <X className="h-3.5 w-3.5" />

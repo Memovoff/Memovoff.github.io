@@ -14,13 +14,6 @@ export default function ContentHtml({ html, className }: { html: string; classNa
     let path = "";
     if (href.startsWith("/")) {
       path = href;
-    } else {
-      try {
-        const u = new URL(href, window.location.origin);
-        if (/(^|\.)petithub\.ru$/i.test(u.hostname)) path = u.pathname + u.search + u.hash;
-      } catch {
-        /* ignore */
-      }
     }
     if (!path) return;
     if (a.getAttribute("target") === "_blank" && !path.startsWith("/")) return;

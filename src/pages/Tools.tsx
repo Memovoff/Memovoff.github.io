@@ -4,7 +4,7 @@ import { collectionList, totalCollectionItems } from "../lib/data/collections";
 import { collectionDescription } from "../lib/collectionText";
 import { PageHeader } from "../components/ui";
 
-const U = "https://petithub.ru/wp-content/uploads";
+const U = "/media";
 
 const tools = [
   {
@@ -56,7 +56,7 @@ export default function Tools() {
     <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
       <PageHeader
         eyebrow="Инструменты"
-        title="Инструменты и трекеры Petit HUB"
+        title="Инструменты и трекеры"
         description="Всё, что помогает играть удобнее: интерактивная карта, чек-листы, трекеры коллекций, подарки и промокоды. Прогресс хранится локально в вашем браузере."
         icon={<img src={`${U}/2026/07/diy_bench_icon.webp`} alt="" className="h-full w-full object-contain" />}
       />
@@ -66,7 +66,7 @@ export default function Tools() {
           <Link key={t.to} to={t.to} className="card card-hover group relative overflow-hidden p-5">
             <div className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-primary/20 blur-3xl" />
             <div className="relative flex items-start justify-between gap-3">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-line bg-white/5 p-2">
+              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-line bg-fg/5 p-2">
                 <img src={t.img} alt="" className="h-full w-full object-contain" loading="lazy" />
               </span>
               <t.icon className="h-5 w-5 text-primary" />
@@ -96,10 +96,10 @@ export default function Tools() {
           {collectionList.map((c) => (
             <Link key={c.slug} to={`/${c.slug}`} className="card card-hover group flex flex-col p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl border border-line bg-white/5 p-1.5">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl border border-line bg-fg/5 p-1.5">
                   <img src={c.icon} alt="" className="h-full w-full object-contain" loading="lazy" />
                 </span>
-                <span className="rounded-full border border-line bg-white/5 px-2.5 py-0.5 text-[11.5px] font-bold text-muted">{c.total}</span>
+                <span className="rounded-full border border-line bg-fg/5 px-2.5 py-0.5 text-[11.5px] font-bold text-muted">{c.total}</span>
               </div>
               <h3 className="mt-3.5 font-display text-base font-bold group-hover:text-primary">{c.title}</h3>
               <p className="mt-1.5 flex-1 text-[12.5px] leading-relaxed text-muted line-clamp-2">{collectionDescription(c)}</p>
@@ -114,7 +114,7 @@ export default function Tools() {
       <section className="mt-12">
         <Link to="/articles" className="card card-hover group flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
           <div className="flex items-center gap-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-line bg-white/5 text-primary">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-line bg-fg/5 text-primary">
               <BookOpen className="h-5 w-5" />
             </span>
             <div>

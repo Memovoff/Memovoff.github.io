@@ -1,17 +1,27 @@
 import type { ReactNode } from "react";
 import { cn } from "../lib/utils";
 
-export function ProgressBar({ value, total, className, tone = "primary" }: { value: number; total: number; className?: string; tone?: "primary" | "mint" | "amber" }) {
+export function ProgressBar({
+  value,
+  total,
+  className,
+  tone = "primary",
+}: {
+  value: number;
+  total: number;
+  className?: string;
+  tone?: "primary" | "mint" | "amber";
+}) {
   const pct = total > 0 ? Math.min(100, Math.round((value / total) * 100)) : 0;
   const tones: Record<string, string> = {
-    primary: "from-[#7f9dff] to-[#5b7cff]",
-    mint: "from-[#6ee7c8] to-[#2dd4bf]",
-    amber: "from-[#ffd27a] to-[#f5a623]",
+    primary: "tone-primary",
+    mint: "tone-mint",
+    amber: "tone-amber",
   };
   return (
-    <div className={cn("h-2 w-full overflow-hidden rounded-full bg-white/8", className)}>
+    <div className={cn("h-1.5 w-full overflow-hidden rounded-full bg-fg/8", className)}>
       <div
-        className={cn("h-full rounded-full bg-gradient-to-r transition-[width] duration-500 ease-out", tones[tone])}
+        className={cn("tone-bar h-full rounded-full transition-[width] duration-500 ease-out", tones[tone])}
         style={{ width: `${pct}%` }}
       />
     </div>
@@ -34,35 +44,42 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="relative mb-8 overflow-hidden rounded-[28px] border border-line bg-surface p-6 shadow-[var(--shadow-card)] backdrop-blur-xl sm:p-9">
-      <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-primary/25 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-28 left-1/3 h-56 w-56 rounded-full bg-pink/10 blur-3xl" />
-      <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+    <header className="relative mb-10 overflow-hidden pt-6 sm:pt-10">
+      <div className="pointer-events-none absolute -right-24 -top-16 -z-10 h-72 w-72 rounded-full bg-primary/15 blur-[90px]" />
+      <div className="pointer-events-none absolute -left-16 top-24 -z-10 h-56 w-56 rounded-full bg-iris/10 blur-[80px]" />
+      <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="max-w-3xl">
           {eyebrow && (
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-line bg-white/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
+            <div className="eyebrow mb-3">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
               {eyebrow}
             </div>
           )}
           <div className="flex items-center gap-4">
             {icon && (
-              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-line bg-white/5 p-2 shadow-inner">
+              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-[18px] border border-line bg-surface p-2.5 shadow-[var(--shadow-card)]">
                 {icon}
               </div>
             )}
-            <h1 className="text-balance font-display text-2xl font-bold leading-tight sm:text-4xl">{title}</h1>
+            <h1 className="text-balance font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-5xl">
+              {title}
+            </h1>
           </div>
-          {description && <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-[15px]">{description}</p>}
+          {description && (
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted sm:text-base">{description}</p>
+          )}
         </div>
         {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
       </div>
-      {children && <div className="relative mt-6">{children}</div>}
+      {children && <div className="relative mt-7">{children}</div>}
     </header>
   );
 }
 
 export function ErrorNote({ children }: { children: ReactNode }) {
-  return <div className="rounded-2xl border border-line bg-surface p-6 text-center text-sm text-muted">{children}</div>;
+  return (
+    <div className="card p-8 text-center text-sm text-muted">{children}</div>
+  );
 }
 
 export function Check({ className }: { className?: string }) {

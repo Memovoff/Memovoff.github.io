@@ -7,7 +7,7 @@ import { cn, daysUntilBirthday, monthName, useNow, usePageTitle } from "../lib/u
 import { PageHeader } from "../components/ui";
 import SmartImage from "../components/SmartImage";
 
-const U = "https://petithub.ru/wp-content/uploads";
+const U = "/media";
 
 export default function NeighborBirthday() {
   usePageTitle("Дни рождения соседей");
@@ -71,10 +71,10 @@ export default function NeighborBirthday() {
                   className={cn(
                     "rounded-full border px-2.5 py-1 text-[11.5px] font-bold",
                     b.days === 0
-                      ? "border-[#3ddc97]/45 bg-[#3ddc97]/15 text-[#8af0c4]"
+                      ? "border-ok/45 bg-ok/15 text-ok"
                       : b.days <= 7
-                        ? "border-[#f5b942]/45 bg-[#f5b942]/15 text-[#ffd27a]"
-                        : "border-line bg-white/5 text-muted"
+                        ? "border-amber/45 bg-amber/15 text-amber"
+                        : "border-line bg-fg/5 text-muted"
                   )}
                 >
                   {b.days === 0 ? "Сегодня! 🎉" : b.days === 1 ? "Завтра" : `через ${b.days} дн.`}
@@ -113,7 +113,7 @@ export default function NeighborBirthday() {
                       to={`/neighbors/${b.slug}`}
                       className={cn(
                         "group flex items-center gap-3 rounded-2xl border p-2.5 transition-colors hover:border-line-strong",
-                        b.days === 0 ? "border-[#3ddc97]/45 bg-[#3ddc97]/10" : "border-line bg-white/[0.03]"
+                        b.days === 0 ? "border-ok/45 bg-ok/10" : "border-line bg-surface-3"
                       )}
                     >
                       <SmartImage src={b.icon} alt={b.name} className="h-11 w-11 shrink-0 rounded-full border border-line" imgClassName="object-cover" />

@@ -68,7 +68,7 @@ export default function GalaxyDetail() {
               {others.map((o) => {
                 const oa = accent(o.color);
                 return (
-                  <Link key={o.slug} to={`/galaxies/${o.slug}`} className="group flex items-center gap-3 rounded-2xl border border-line bg-white/[0.03] p-2.5 transition-colors hover:border-line-strong">
+                  <Link key={o.slug} to={`/galaxies/${o.slug}`} className="group flex items-center gap-3 rounded-2xl border border-line bg-surface-3 p-2.5 transition-colors hover:border-line-strong">
                     <SmartImage src={o.icon} alt={o.title} className={cn("h-11 w-11 shrink-0 rounded-xl border", oa.border, oa.bg)} imgClassName="object-contain p-1.5" />
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-bold group-hover:text-primary">{o.title}</div>
@@ -85,7 +85,7 @@ export default function GalaxyDetail() {
             <h3 className="mb-3 font-display text-base font-bold">Соседи {g.title}</h3>
             <div className="flex flex-wrap gap-2">
               {nbList.map((nb) => (
-                <Link key={nb!.slug} to={`/neighbors/${nb!.slug}`} className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] py-1 pl-1 pr-3 text-[12.5px] font-bold transition-colors hover:border-primary/45 hover:text-primary">
+                <Link key={nb!.slug} to={`/neighbors/${nb!.slug}`} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-3 py-1 pl-1 pr-3 text-[12.5px] font-bold transition-colors hover:border-primary/45 hover:text-primary">
                   <SmartImage src={nb!.icon} alt={nb!.name} className="h-7 w-7 rounded-full" imgClassName="object-cover" />
                   {nb!.name}
                 </Link>

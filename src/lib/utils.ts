@@ -128,15 +128,20 @@ export function useLocalStorageState<T>(key: string, initial: T | (() => T)) {
 export function useTheme() {
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     try {
+      const attr = document.documentElement.getAttribute("data-theme");
+      if (attr === "light" || attr === "dark") return attr;
       const t = localStorage.getItem("ph2-theme");
       if (t === "light" || t === "dark") return t;
+      if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) return "dark";
     } catch {
       /* ignore */
     }
-    return "dark";
+    return "light";
   });
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#f5f5f7");
     try {
       localStorage.setItem("ph2-theme", theme);
     } catch {
@@ -148,23 +153,49 @@ export function useTheme() {
 
 export function usePageTitle(title?: string) {
   useEffect(() => {
-    document.title = title ? `${title} — Petit HUB` : "Petit HUB — база знаний по игре Petit Planet";
+    document.title = title ? `${title} — Планетарий` : "Планетарий — гид по Petit Planet";
   }, [title]);
 }
 
-export type Accent = "violet" | "sky" | "teal" | "amber" | "mint" | "pink" | "orange" | "green" | "lime" | "slate";
+export type Accent = "violet" | "sky" | "teal" | "amber" | "mint" | "pink" | "orange" | "green" | "lime" | "slate" | "iris" | "azure" | "ok" | "rose" | "coral" | "primary";
 
-export const accentStyles: Record<string, { text: string; bg: string; border: string; glow: string; dot: string }> = {
-  violet: { text: "text-[#b7a6ff]", bg: "bg-[#8b6cff]/15", border: "border-[#8b6cff]/35", glow: "from-[#8b6cff]/30", dot: "bg-[#8b6cff]" },
-  sky: { text: "text-[#7fd6ff]", bg: "bg-[#4cb8ff]/15", border: "border-[#4cb8ff]/35", glow: "from-[#4cb8ff]/30", dot: "bg-[#4cb8ff]" },
-  teal: { text: "text-[#6ee7c8]", bg: "bg-[#2dd4bf]/15", border: "border-[#2dd4bf]/35", glow: "from-[#2dd4bf]/30", dot: "bg-[#2dd4bf]" },
-  amber: { text: "text-[#ffd27a]", bg: "bg-[#f5b942]/15", border: "border-[#f5b942]/35", glow: "from-[#f5b942]/30", dot: "bg-[#f5b942]" },
-  mint: { text: "text-[#8af0c4]", bg: "bg-[#3ddc97]/15", border: "border-[#3ddc97]/35", glow: "from-[#3ddc97]/30", dot: "bg-[#3ddc97]" },
-  pink: { text: "text-[#ffa6d6]", bg: "bg-[#ff77c2]/15", border: "border-[#ff77c2]/35", glow: "from-[#ff77c2]/30", dot: "bg-[#ff77c2]" },
-  orange: { text: "text-[#ffb16e]", bg: "bg-[#ff8a3d]/15", border: "border-[#ff8a3d]/35", glow: "from-[#ff8a3d]/30", dot: "bg-[#ff8a3d]" },
-  green: { text: "text-[#9be87a]", bg: "bg-[#6fd44a]/15", border: "border-[#6fd44a]/35", glow: "from-[#6fd44a]/30", dot: "bg-[#6fd44a]" },
-  lime: { text: "text-[#c9f07a]", bg: "bg-[#a3d94b]/15", border: "border-[#a3d94b]/35", glow: "from-[#a3d94b]/30", dot: "bg-[#a3d94b]" },
-  slate: { text: "text-[#aab6d3]", bg: "bg-[#8fa0c7]/15", border: "border-[#8fa0c7]/35", glow: "from-[#8fa0c7]/25", dot: "bg-[#8fa0c7]" },
+type AccentStyle = { text: string; bg: string; border: string; glow: string; dot: string };
+
+const acc = (name: "iris" | "sky" | "azure" | "teal" | "amber" | "mint" | "pink" | "rose" | "coral" | "ok" | "slate" | "primary"): AccentStyle => {
+  const table: Record<string, AccentStyle> = {
+    iris: { text: "text-iris", bg: "bg-iris/12", border: "border-iris/30", glow: "from-iris/25", dot: "bg-iris" },
+    sky: { text: "text-sky", bg: "bg-sky/12", border: "border-sky/30", glow: "from-sky/25", dot: "bg-sky" },
+    azure: { text: "text-azure", bg: "bg-azure/12", border: "border-azure/30", glow: "from-azure/25", dot: "bg-azure" },
+    teal: { text: "text-teal", bg: "bg-teal/12", border: "border-teal/30", glow: "from-teal/25", dot: "bg-teal" },
+    amber: { text: "text-amber", bg: "bg-amber/12", border: "border-amber/30", glow: "from-amber/25", dot: "bg-amber" },
+    mint: { text: "text-mint", bg: "bg-mint/12", border: "border-mint/30", glow: "from-mint/25", dot: "bg-mint" },
+    pink: { text: "text-pink", bg: "bg-pink/12", border: "border-pink/30", glow: "from-pink/25", dot: "bg-pink" },
+    rose: { text: "text-rose", bg: "bg-rose/12", border: "border-rose/30", glow: "from-rose/25", dot: "bg-rose" },
+    coral: { text: "text-coral", bg: "bg-coral/12", border: "border-coral/30", glow: "from-coral/25", dot: "bg-coral" },
+    ok: { text: "text-ok", bg: "bg-ok/12", border: "border-ok/30", glow: "from-ok/25", dot: "bg-ok" },
+    slate: { text: "text-slate", bg: "bg-slate/12", border: "border-slate/30", glow: "from-slate/25", dot: "bg-slate" },
+    primary: { text: "text-primary", bg: "bg-primary/12", border: "border-primary/30", glow: "from-primary/25", dot: "bg-primary" },
+  };
+  return table[name];
+};
+
+export const accentStyles: Record<string, AccentStyle> = {
+  violet: acc("iris"),
+  iris: acc("iris"),
+  sky: acc("sky"),
+  azure: acc("azure"),
+  teal: acc("teal"),
+  amber: acc("amber"),
+  mint: acc("mint"),
+  pink: acc("pink"),
+  rose: acc("rose"),
+  orange: acc("coral"),
+  coral: acc("coral"),
+  green: acc("ok"),
+  lime: acc("ok"),
+  ok: acc("ok"),
+  slate: acc("slate"),
+  primary: acc("primary"),
 };
 
 export function accent(name: string) {

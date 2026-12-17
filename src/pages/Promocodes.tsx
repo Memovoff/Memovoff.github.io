@@ -5,7 +5,7 @@ import { cn, formatDateRu, formatTimeLeft, useNow, usePageTitle } from "../lib/u
 import { PageHeader } from "../components/ui";
 import SmartImage from "../components/SmartImage";
 
-const U = "https://petithub.ru/wp-content/uploads";
+const U = "/media";
 
 function CopyButton({ code, className }: { code: string; className?: string }) {
   const [copied, setCopied] = useState(false);
@@ -30,7 +30,7 @@ function CopyButton({ code, className }: { code: string; className?: string }) {
     window.setTimeout(() => setCopied(false), 1800);
   };
   return (
-    <button type="button" onClick={copy} className={cn("btn btn-sm", copied && "border-[#3ddc97]/50 bg-[#3ddc97]/15 text-[#8af0c4]", className)}>
+    <button type="button" onClick={copy} className={cn("btn btn-sm", copied && "border-ok/50 bg-ok/15 text-ok", className)}>
       {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
       {copied ? "Скопировано" : "Копировать"}
     </button>
@@ -63,10 +63,10 @@ export default function Promocodes() {
         icon={<img src={`${U}/2026/05/serendipity_gift_box_icon.webp`} alt="" className="h-full w-full object-contain" />}
       >
         <div className="flex flex-wrap gap-3 text-[13px] font-bold">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#3ddc97]/40 bg-[#3ddc97]/12 px-3.5 py-1.5 text-[#8af0c4]">
-            <span className="h-2 w-2 rounded-full bg-[#3ddc97]" /> Активных: {active.length}
+          <span className="inline-flex items-center gap-2 rounded-full border border-ok/40 bg-ok/12 px-3.5 py-1.5 text-ok">
+            <span className="h-2 w-2 rounded-full bg-ok" /> Активных: {active.length}
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/5 px-3.5 py-1.5 text-muted">
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-fg/5 px-3.5 py-1.5 text-muted">
             <Clock className="h-3.5 w-3.5" /> Истёкших: {expired.length}
           </span>
         </div>
@@ -85,15 +85,15 @@ export default function Promocodes() {
             const soon = left < 3 * 86400_000;
             return (
               <article key={p.code} className="card relative flex flex-col overflow-hidden p-5">
-                <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#f5b942]/20 blur-3xl" />
+                <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-amber/20 blur-3xl" />
                 <div className="relative flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#3ddc97]/40 bg-[#3ddc97]/12 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#8af0c4]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#3ddc97]" /> Активен
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-ok/40 bg-ok/12 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-ok">
+                    <span className="h-1.5 w-1.5 rounded-full bg-ok" /> Активен
                   </span>
                   <span
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] font-bold",
-                      soon ? "border-[#ff8a3d]/45 bg-[#ff8a3d]/12 text-[#ffb16e]" : "border-line bg-white/5 text-muted"
+                      soon ? "border-coral/45 bg-coral/12 text-coral" : "border-line bg-fg/5 text-muted"
                     )}
                   >
                     <Clock className="h-3 w-3" /> {formatTimeLeft(left)}
@@ -109,10 +109,10 @@ export default function Promocodes() {
                       /* ignore */
                     }
                   }}
-                  className="relative mt-4 w-full rounded-2xl border border-dashed border-[#f5b942]/45 bg-[#f5b942]/[0.08] px-4 py-3.5 text-center transition-colors hover:bg-[#f5b942]/[0.14]"
+                  className="relative mt-4 w-full rounded-2xl border border-dashed border-amber/45 bg-amber/[0.08] px-4 py-3.5 text-center transition-colors hover:bg-amber/[0.14]"
                   title="Нажмите, чтобы скопировать код"
                 >
-                  <span className="block font-mono text-xl font-extrabold tracking-[0.12em] text-[#ffd27a]">{p.code}</span>
+                  <span className="block font-mono text-xl font-extrabold tracking-[0.12em] text-amber">{p.code}</span>
                 </button>
 
                 <div className="relative mt-4 flex-1">
@@ -121,7 +121,7 @@ export default function Promocodes() {
                   </div>
                   <ul className="space-y-2">
                     {p.rewards.map((r, i) => (
-                      <li key={i} className="flex items-center gap-3 rounded-xl border border-line bg-white/[0.03] p-2 pr-3">
+                      <li key={i} className="flex items-center gap-3 rounded-xl border border-line bg-surface-3 p-2 pr-3">
                         <SmartImage src={r.img} alt={r.name} className="h-10 w-10 shrink-0 rounded-lg border border-line" imgClassName="object-contain p-1" />
                         <span className="text-[13px] font-bold leading-snug">{r.name}</span>
                       </li>
@@ -143,7 +143,7 @@ export default function Promocodes() {
         </div>
       )}
 
-      <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-line bg-white/[0.03] p-4 text-[13px] leading-relaxed text-muted">
+      <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-line bg-surface-3 p-4 text-[13px] leading-relaxed text-muted">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
         <p>
           Промокод вводится в игре в соответствующем разделе меню. Если код не активируется — проверьте срок действия и

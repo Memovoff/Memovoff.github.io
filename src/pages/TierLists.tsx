@@ -3,7 +3,7 @@ import { ArrowRight, Sparkles, Star, Trophy } from "lucide-react";
 import { tierPopular } from "../lib/data/tiers";
 import { PageHeader } from "../components/ui";
 
-const U = "https://petithub.ru/wp-content/uploads";
+const U = "/media";
 
 export default function TierLists() {
   return (
@@ -16,12 +16,12 @@ export default function TierLists() {
 
       <div className="grid gap-5 md:grid-cols-2">
         <Link to="/tier-list-popular" className="card card-hover group relative overflow-hidden p-6 sm:p-8">
-          <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#f5b942]/25 blur-3xl" />
+          <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-amber/25 blur-3xl" />
           <div className="relative flex items-center justify-between">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl border border-[#f5b942]/35 bg-[#f5b942]/15">
+            <span className="grid h-14 w-14 place-items-center rounded-2xl border border-amber/35 bg-amber/15">
               <img src={`${U}/2026/07/tier-list-popular-icon.webp`} alt="" className="h-10 w-10 object-contain" />
             </span>
-            <Trophy className="h-6 w-6 text-[#ffd27a]" />
+            <Trophy className="h-6 w-6 text-amber" />
           </div>
           <h2 className="relative mt-6 font-display text-2xl font-bold">Топ по популярности</h2>
           <p className="relative mt-2.5 text-sm leading-relaxed text-muted">
@@ -36,12 +36,12 @@ export default function TierLists() {
         </Link>
 
         <Link to="/tier-list-utility" className="card card-hover group relative overflow-hidden p-6 sm:p-8">
-          <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#4cb8ff]/25 blur-3xl" />
+          <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-sky/25 blur-3xl" />
           <div className="relative flex items-center justify-between">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl border border-[#4cb8ff]/35 bg-[#4cb8ff]/15">
+            <span className="grid h-14 w-14 place-items-center rounded-2xl border border-sky/35 bg-sky/15">
               <img src={`${U}/2026/10/star_anchor_icon.webp`} alt="" className="h-10 w-10 object-contain" />
             </span>
-            <Sparkles className="h-6 w-6 text-[#7fd6ff]" />
+            <Sparkles className="h-6 w-6 text-sky" />
           </div>
           <h2 className="relative mt-6 font-display text-2xl font-bold">Топ по полезности</h2>
           <p className="relative mt-2.5 text-sm leading-relaxed text-muted">

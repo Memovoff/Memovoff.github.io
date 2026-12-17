@@ -18,7 +18,7 @@ import {
 import { PageHeader, ProgressBar } from "../components/ui";
 import SmartImage from "../components/SmartImage";
 
-const U = "https://petithub.ru/wp-content/uploads";
+const U = "/media";
 const RESET_HOUR = 8;
 const PLANETS = ["all", "hexia", "taffe", "norvanya", "pashah", "npc"] as const;
 
@@ -31,9 +31,9 @@ const toneByPlanet: Record<string, string> = {
 };
 
 const sectionTone: Record<string, string> = {
-  "Любит": "bg-[#ff77c2]/12 border-[#ff77c2]/35 text-[#ffa6d6]",
-  "Нравится": "bg-[#3ddc97]/12 border-[#3ddc97]/35 text-[#8af0c4]",
-  "Не нравится": "bg-[#ff6b81]/12 border-[#ff6b81]/35 text-[#ffa6b6]",
+  "Любит": "bg-pink/12 border-pink/35 text-pink",
+  "Нравится": "bg-ok/12 border-ok/35 text-ok",
+  "Не нравится": "bg-rose/12 border-rose/35 text-rose",
 };
 
 export default function NeighborGifts() {
@@ -91,7 +91,7 @@ export default function NeighborGifts() {
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Поиск по имени соседа…" className="input pl-10 pr-9" aria-label="Поиск по соседям" />
             {query && (
-              <button type="button" onClick={() => setQuery("")} className="absolute right-3 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-white/10 hover:text-fg" aria-label="Очистить">
+              <button type="button" onClick={() => setQuery("")} className="absolute right-3 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-fg/10 hover:text-fg" aria-label="Очистить">
                 <X className="h-3.5 w-3.5" />
               </button>
             )}
@@ -127,7 +127,7 @@ export default function NeighborGifts() {
           </div>
           <ProgressBar value={doneCount} total={gifts.length} className="mt-2.5" tone={pct === 100 ? "mint" : "primary"} />
         </div>
-        <div className="flex items-center gap-2 rounded-2xl border border-line bg-white/[0.03] px-4 py-2.5 text-[13px] font-semibold text-muted">
+        <div className="flex items-center gap-2 rounded-2xl border border-line bg-surface-3 px-4 py-2.5 text-[13px] font-semibold text-muted">
           <Clock className="h-4 w-4 text-accent" />
           До сброса (08:00 МСК):
           <span className="font-mono text-[14px] font-bold text-fg">
@@ -168,11 +168,11 @@ export default function NeighborGifts() {
                   className={cn(
                     "mt-4 flex w-full items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-[13px] font-bold transition-all",
                     isDone
-                      ? "border-[#3ddc97]/50 bg-[#3ddc97]/15 text-[#8af0c4]"
-                      : "border-line bg-white/[0.03] text-muted hover:border-line-strong hover:text-fg"
+                      ? "border-ok/50 bg-ok/15 text-ok"
+                      : "border-line bg-surface-3 text-muted hover:border-line-strong hover:text-fg"
                   )}
                 >
-                  <span className={cn("grid h-5 w-5 place-items-center rounded-full border-2 transition-colors", isDone ? "border-[#3ddc97] bg-[#3ddc97] text-[#06281d]" : "border-current opacity-60")}>
+                  <span className={cn("grid h-5 w-5 place-items-center rounded-full border-2 transition-colors", isDone ? "border-ok bg-ok text-bg" : "border-current opacity-60")}>
                     {isDone && <Check className="h-3 w-3" />}
                   </span>
                   {isDone ? "Подарок сегодня отправлен" : "Отметить: подарок отправлен"}
@@ -181,7 +181,7 @@ export default function NeighborGifts() {
                 <div className="mt-4 space-y-3.5">
                   {g.sections.map((sec) => (
                     <div key={sec.label}>
-                      <div className={cn("mb-2 inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider", sectionTone[sec.label] || "bg-white/5 border-line text-muted")}>
+                      <div className={cn("mb-2 inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider", sectionTone[sec.label] || "bg-fg/5 border-line text-muted")}>
                         {sec.label}
                       </div>
                       <div className="flex flex-wrap gap-1.5">
@@ -189,7 +189,7 @@ export default function NeighborGifts() {
                           <span
                             key={it.name}
                             title={it.desc || undefined}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white/[0.03] py-1 pl-1 pr-2.5 text-[12px] font-semibold leading-tight"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface-3 py-1 pl-1 pr-2.5 text-[12px] font-semibold leading-tight"
                           >
                             {it.img ? (
                               <img src={it.img} alt="" className="h-6 w-6 shrink-0 rounded-lg object-cover" loading="lazy" />

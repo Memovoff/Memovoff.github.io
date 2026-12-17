@@ -66,8 +66,13 @@ export default function App() {
         setSearchOpen((v) => !v);
       }
     };
+    const onOpen = () => setSearchOpen(true);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("ph:open-search", onOpen);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("ph:open-search", onOpen);
+    };
   }, []);
 
   return (
