@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "data": "node scripts/split-data.mjs",
+    "prebuild": "node scripts/split-data.mjs",
     "build": "tsc -b && vite build",
     "build:pages": "npm run build && node scripts/copy-404.mjs",
     "preview": "vite preview",

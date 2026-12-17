@@ -27,6 +27,7 @@ const Checklist = lazy(() => import("./pages/Checklist"));
 const DailyChecklist = lazy(() => import("./pages/DailyChecklist"));
 const Tools = lazy(() => import("./pages/Tools"));
 const InfoPage = lazy(() => import("./pages/InfoPage"));
+const Admin = lazy(() => import("./pages/Admin"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 function ScrollToTop() {
@@ -55,30 +56,25 @@ function PageLoader() {
   );
 }
 
-export default function App() {
-  const { theme, toggle } = useTheme();
-  const [searchOpen, setSearchOpen] = useState(false);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setSearchOpen((v) => !v);
-      }
-    };
-    const onOpen = () => setSearchOpen(true);
-    window.addEventListener("keydown", onKey);
-    window.addEventListener("ph:open-search", onOpen);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("ph:open-search", onOpen);
-    };
-  }, []);
+function Shell({
+  theme,
+  onToggleTheme,
+  onOpenSearch,
+  searchOpen,
+  onCloseSearch,
+}: {
+  theme: "light" | "dark";
+  onToggleTheme: () => void;
+  onOpenSearch: () => void;
+  searchOpen: boolean;
+  onCloseSearch: () => void;
+}) {
+  const { pathname } = useLocation();
+  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
 
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <Header theme={theme} onToggleTheme={toggle} onOpenSearch={() => setSearchOpen(true)} />
+    <>
+      {!isAdmin && <Header theme={theme} onToggleTheme={onToggleTheme} onOpenSearch={onOpenSearch} />}
       <main className="flex flex-1 flex-col">
         <Suspense fallback={<PageLoader />}>
           <Routes>
@@ -115,16 +111,51 @@ export default function App() {
             <Route path="/contacts" element={<InfoPage slug="contacts" />} />
             <Route path="/privacy-policy" element={<InfoPage slug="privacy-policy" />} />
             <Route path="/terms-of-service" element={<InfoPage slug="terms-of-service" />} />
+            <Route path="/admin" element={<Admin />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>
-      <Footer />
-      {searchOpen && (
+      {!isAdmin && <Footer />}
+      {!isAdmin && searchOpen && (
         <Suspense fallback={null}>
-          <SearchPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
+          <SearchPalette open={searchOpen} onClose={onCloseSearch} />
         </Suspense>
       )}
+    </>
+  );
+}
+
+export default function App() {
+  const { theme, toggle } = useTheme();
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+      }
+    };
+    const onOpenEvent = () => setSearchOpen(true);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("ph:open-search", onOpenEvent);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("ph:open-search", onOpenEvent);
+    };
+  }, []);
+
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <Shell
+        theme={theme}
+        onToggleTheme={toggle}
+        onOpenSearch={() => setSearchOpen(true)}
+        searchOpen={searchOpen}
+        onCloseSearch={() => setSearchOpen(false)}
+      />
     </BrowserRouter>
   );
 }

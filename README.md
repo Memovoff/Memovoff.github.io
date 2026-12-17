@@ -7,33 +7,59 @@ Vite + React 19 + TypeScript + Tailwind v4. Деплой на GitHub Pages вы�
 
 ---
 
-## Быстрый цикл обновления
+## Два способа обновления
+
+1. **Через админку прямо на сайте** — откройте <https://memovoff.github.io/admin> (см. раздел ниже). Ничего устанавливать не нужно: правки сохраняются коммитом в `main`, сайт пересобирается автоматически.
+2. **Вручную через JSON** — цикл с проверкой локально:
 
 ```powershell
 # 1. Отредактируйте нужные JSON в src/data (см. таблицу ниже)
 
-# 2. Пересоберите лёгкие чанки и поисковый индекс — без этого сайт не увидит правки
-node scripts/split-data.mjs
-
-# 3. Проверьте локально
+# 2. Посмотреть локально (перед dev-сервером пересоберите чанки)
+npm run data
 npm run dev            # http://localhost:5173
 
-# 4. Сборка и смоук-тест (37 маршрутов, ожидается 0 ошибок)
+# 3. Сборка и смоук-тест (сборка сама запускает split-data: prebuild)
 npm run build:pages
 node scripts/smoke.mjs
 
-# 5. Коммит и пуш — деплой запустится сам (1–2 минуты)
+# 4. Коммит и пуш — деплой запустится сам (1–2 минуты)
 git add -A
 git commit -m "Обновил данные"
 .\scripts\push.ps1
 ```
 
-`scripts/push.ps1` берёт сохранённый токен GitHub и пушит `main`.
-Если скрипт не запускается из-за политики PowerShell:
+---
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\push.ps1
-```
+## Админка на сайте (`/admin`)
+
+Страница <https://memovoff.github.io/admin> — встроенная панель редактирования без сервера. Она работает напрямую с GitHub API: сохранение создаёт коммит в `main`, GitHub Actions пересобирает сайт (1–2 минуты).
+
+**Вход — по токену GitHub.** Один раз создайте fine-grained personal access token:
+
+1. Откройте <https://github.com/settings/personal-access-tokens/new>.
+2. Repository access → **Only select repositories** → `Memovoff/Memovoff.github.io`.
+3. Repository permissions → **Contents: Read and write** (Metadata read-only подтянется сам).
+4. Скопируйте токен (`github_pat_…`), вставьте на странице `/admin` и нажмите «Войти».
+
+Токен хранится только в localStorage этого браузера и отправляется только на `api.github.com`. После работы нажмите «Выйти» (очищает токен).
+
+**Что можно редактировать в админке:**
+
+| Раздел | Что меняется | Файл |
+| --- | --- | --- |
+| Статьи | создание/удаление, заголовок, slug, даты, категории, обложка, описание, HTML-текст с предпросмотром | `src/data/posts.json` |
+| Промокоды | коды, сроки, флаг «Истёк», награды с иконками | `src/data/promocodes.json` |
+| Обновления | версия, название, дата, ссылка, картинка | `src/data/updates.json` |
+| Инфо-страницы | «О Планетарии», «Реклама», «Партнёрам», «Контакты», «Политика», «Соглашение» | `src/data/info.json` |
+| Соседи | имя, планета, роль, день рождения, подарки, «нравится/не нравится», иконка, портрет, заставка, HTML-текст | `src/data/neighbors.json` |
+| Коллекции | названия, описания и иконки 8 коллекций | `src/data/collections.json` |
+
+**Картинки** можно загрузить прямо в форме (кнопка «Загрузить»): файл до 4 МБ коммитится в `public/media/uploads/ГГГГ/ММ/` и в поле подставляется путь `/media/uploads/...`. Загрузка создаёт отдельный коммит.
+
+**Важно:** в админке правятся только исходные файлы; `posts-lite.json`, `post-content/*`, `neighbors-lite.json`, `neighbor-content/*`, `collections-meta.json`, `collection/*` и `search-index.json` пересобираются автоматически (`scripts/split-data.mjs` в `prebuild`, в том числе в CI). Перед `npm run dev` после ручных правок запустите `npm run data`.
+
+Структурные данные (интерактивная карта, галактики, тир-листы, ежедневные задания, чек-лист, подарки, дни рождения) в админку пока не входят — их правят в JSON, ссылка на папку есть внизу страницы `/admin`.
 
 Статус деплоя: <https://github.com/Memovoff/Memovoff.github.io/actions>
 
@@ -129,8 +155,8 @@ powershell -ExecutionPolicy Bypass -File scripts\push.ps1
 
 | Скрипт | Назначение |
 | --- | --- |
-| `scripts/split-data.mjs` | пересобирает чанки и `search-index.json` — запускать после любых правок данных |
-| `scripts/smoke.mjs` | SSR-проверка 37 маршрутов после сборки |
+| `scripts/split-data.mjs` / `npm run data` | пересобирает чанки и `search-index.json`; также запускается автоматически перед каждой сборкой (`prebuild`) |
+| `scripts/smoke.mjs` | SSR-проверка 38 маршрутов (включая `/admin`) после сборки |
 | `scripts/copy-404.mjs` | копирует `dist/index.html` → `dist/404.html` для SPA на GitHub Pages |
 | `scripts/localize-media.mjs` | скачивает удалённые картинки в `public/media/` и переписывает ссылки (нужен только при массовом импорте) |
 | `scripts/clean-content.mjs` | вычищает легаси-ссылки и упоминания старого сайта (нужен только после `scrape.mjs`) |

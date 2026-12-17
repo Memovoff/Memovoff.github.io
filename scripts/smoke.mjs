@@ -46,6 +46,7 @@ const routes = [
   ["/contacts", () => import("../src/pages/InfoPage.tsx"), null, { slug: "contacts" }],
   ["/privacy-policy", () => import("../src/pages/InfoPage.tsx"), null, { slug: "privacy-policy" }],
   ["/terms-of-service", () => import("../src/pages/InfoPage.tsx"), null, { slug: "terms-of-service" }],
+  ["/admin", () => import("../src/pages/Admin.tsx")],
   ["/does-not-exist", () => import("../src/pages/NotFound.tsx")],
   ["/neighbors/missing-x", () => import("../src/pages/NeighborDetail.tsx"), "/neighbors/missing-x"],
   ["/articles/missing-x", () => import("../src/pages/ArticleDetail.tsx"), "/articles/missing-x"],
